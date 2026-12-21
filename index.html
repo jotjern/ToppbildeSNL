@@ -150,11 +150,15 @@
                 ctx.drawImage(vignette, 0, 0, resolution[0], resolution[1]);
             }
             if (preview) return;
-            const data = canvas.toDataURL("image/jpg");
-            const a = document.createElement("a");
-            a.href = data;
-            a.download = "bildeutsnitt.jpg";
-            a.click();
+            const data = canvas.toDataURL("image/jpeg", 0.95);
+			if (!data.startsWith("data:image/jpeg;")) {
+    			alert("Kunne ikke eksportere bildet som JPEG.");
+    			return;
+			}
+			const a = document.createElement("a");
+			a.href = data;
+			a.download = "bildeutsnitt.jpg";
+			a.click();
         }
 
         function update_image() {
